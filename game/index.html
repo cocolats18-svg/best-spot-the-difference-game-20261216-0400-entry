@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='10' ry='13' fill='%23ffb347'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div id="brand">
+      <h1>Twin Lanterns</h1>
+      <p id="tagline">Two pictures, almost twins. Find every difference.</p>
+    </div>
+    <div id="stats">
+      <div class="stat big"><span id="remainNum">7</span><label>differences left</label></div>
+      <div class="stat"><span id="levelName">Harbor Dawn</span><label id="levelSub">scene 1 of 3</label></div>
+      <div class="stat"><span id="clock">3:00</span><label>time left</label></div>
+      <div class="stat"><span id="score">0</span><label>score</label></div>
+      <div class="stat"><span id="mistakes">0</span><label>mistakes</label></div>
+    </div>
+    <div id="buttons">
+      <button id="hintBtn" type="button">Hint <kbd>H</kbd> <span id="hintCount">×3</span></button>
+      <button id="restartBtn" type="button">Restart <kbd>R</kbd></button>
+      <button id="soundBtn" type="button">Sound <kbd>M</kbd></button>
+    </div>
+  </header>
+  <div id="timebar"><div id="timefill"></div></div>
+  <section id="stage">
+    <figure class="panel">
+      <figcaption>ORIGINAL</figcaption>
+      <canvas id="leftCanvas" width="560" height="520"></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel">
+      <figcaption>THE TWIN</figcaption>
+      <canvas id="rightCanvas" width="560" height="520"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlayCard">
+        <h2 id="overlayTitle">Scene clear!</h2>
+        <div id="overlayStars">★★★</div>
+        <p id="overlayText"></p>
+        <button id="overlayBtn" type="button">Next scene</button>
+      </div>
+    </div>
+  </section>
+  <footer id="foot">
+    <span id="message">Click a difference in either picture. Wrong clicks cost 5 seconds.</span>
+    <span id="keys">Mouse or arrow keys + <kbd>Enter</kbd> to mark · <kbd>H</kbd> hint · <kbd>R</kbd> restart</span>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
